@@ -123,7 +123,52 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-ev
 </svg>
 </div>
 <h1>Happy New Year, My Everything! 🎆🥂</h1>
-move('hidden');
+<p class="subtitle">Thank you for forgiving me. Here is to another wonderful year together! ❤️</p>
+</div>
+
+<script>
+
+const loveMessage = "I never want to start a new year with you upset at me. You mean the entire world to me, and I promise to always listen, care, and make you smile. Please forgive me?";
+function makeRunaway(btn, safeBtn) {
+function moveButton(e) {
+if (e) e.preventDefault();
+btn.style.position = 'fixed';
+const maxX = window.innerWidth - btn.offsetWidth - 20;
+const maxY = window.innerHeight - btn.offsetHeight - 20;
+const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+btn.style.left = randomX + 'px';
+btn.style.top = randomY + 'px';
+}
+btn.addEventListener('mouseover', moveButton);
+btn.addEventListener('touchstart', moveButton, { passive: false });
+btn.addEventListener('click', moveButton);
+}
+const btnForgive1 = document.getElementById('btnForgive1');
+const btnNo1 = document.getElementById('btnNo1');
+makeRunaway(btnNo1, btnForgive1);
+btnForgive1.addEventListener('click', () => {
+document.getElementById('screen1').classList.add('hidden');
+btnNo1.classList.add('hidden');
+document.getElementById('screen2').classList.remove('hidden');
+showWords();
+});
+function showWords() {
+const container = document.getElementById('wordContainer');
+const words = loveMessage.split(' ');
+let i = 0;
+const interval = setInterval(() => {
+if (i < words.length) {
+const span = document.createElement('span');
+span.textContent = words[i];
+span.className = 'word';
+container.appendChild(span);
+container.scrollTop = container.scrollHeight;
+i++;
+} else {
+clearInterval(interval);
+setTimeout(() => {
+document.getElementById('screen2Btns').classList.remove('hidden');
 makeRunaway(document.getElementById('btnNo2'), document.getElementById('btnComeBack'));
 }, 400);
 }
