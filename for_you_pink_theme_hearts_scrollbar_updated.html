@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'DM Sans', 'Segoe UI', sans-serif; }
+h1 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.35px; }
+button { font-family: 'DM Sans', 'Segoe UI', sans-serif; }
+body { background: radial-gradient(circle at 15% 15%, #fff7f5 0%, transparent 35%), radial-gradient(circle at 85% 80%, #ffe1e8 0%, transparent 38%), linear-gradient(135deg, #fffaf6 0%, #fff0f3 52%, #fbdde5 100%); color: #704653; min-height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px; overflow: hidden; }
+.screen { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255, 190, 205, 0.75); border-radius: 26px; padding: 30px 22px; max-width: 450px; width: 100%; box-shadow: 0 20px 50px rgba(160, 91, 111, 0.16); position: relative; z-index: 2; animation: fadeIn 0.6s ease; }
+.hidden { display: none !important; }
+h1 { font-size: 24px; margin-bottom: 12px; color: #c65f7b; }
+.subtitle { font-size: 15px; color: #8b6570; margin-bottom: 22px; line-height: 1.5; }
+.scene { margin: 0 auto 14px; width: 270px; height: 175px; }
+.float-slow { animation: float 2.6s ease-in-out infinite; }
+.hug-pulse { animation: pulse 1.8s ease-in-out infinite; }
+.message-box { background: rgba(255, 246, 248, 0.92); border: 1px solid rgba(239, 174, 190, 0.55); border-radius: 18px; padding: 18px; height: 320px; min-height: 320px; max-height: 320px; overflow-y: scroll; overflow-x: hidden; scrollbar-gutter: stable; scroll-behavior: auto; text-align: left; font-size: 15.5px; line-height: 1.75; color: #704653; margin-bottom: 22px; scrollbar-width: thin; scrollbar-color: rgba(210, 112, 142, 0.9) rgba(255, 225, 233, 0.9); }
+.message-box::-webkit-scrollbar { width: 9px; display: block; }
+.message-box::-webkit-scrollbar-track { background: rgba(255, 225, 233, 0.9); border-radius: 10px; }
+.message-box::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #e88da5, #c65f7b); border: 2px solid rgba(255, 225, 233, 0.9); border-radius: 10px; }
+.message-box::-webkit-scrollbar-thumb:hover { background: #c65f7b; }
+.word { display: inline-block; opacity: 0; transform: translateY(6px); animation: wordAppear 0.35s forwards; margin-right: 5px; }
+.btn-area { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 110px; justify-content: center; }
+button { padding: 13px 24px; font-size: 15px; font-weight: 600; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.2s, background 0.2s; z-index: 5; }
+.btn-primary { background: linear-gradient(45deg, #e88da5, #f5b3c3); color: #fff; box-shadow: 0 6px 20px rgba(218, 133, 157, 0.28); }
+.btn-primary:hover { transform: scale(1.06); }
+.btn-runaway { background: rgba(255, 255, 255, 0.82); color: #a76579; border: 1px solid rgba(221, 157, 175, 0.65); transition: left 0.22s ease, top 0.22s ease; }
+.floating-heart { position: fixed; z-index: 0; pointer-events: none; color: rgba(218, 105, 140, 0.48); animation: heartFloat linear infinite; user-select: none; text-shadow: 0 2px 10px rgba(218, 105, 140, 0.12); will-change: transform, opacity; }
+@keyframes heartFloat { 0% { transform: translateY(110vh) rotate(0deg); opacity: 0; } 12% { opacity: 0.8; } 88% { opacity: 0.8; } 100% { transform: translateY(-15vh) rotate(35deg); opacity: 0; } }
+canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes wordAppear { to { opacity: 1; transform: translateY(0); } }
+@media (max-height: 700px) { .message-box { height: 42vh; min-height: 190px; max-height: 320px; } }
+@media (prefers-reduced-motion: reduce) { .floating-heart, .float-slow, .hug-pulse { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="screen" id="screen1">
+<div class="scene float-slow">
+<svg viewBox="0 0 300 190" width="100%" height="100%">
+  <ellipse cx="150" cy="172" rx="115" ry="10" fill="rgba(0,0,0,0.22)"/>
+  <g transform="translate(18, 22)">
+    <path d="M35 95 C25 115, 25 142, 42 145 L88 145 C102 142, 102 115, 92 95 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M28 55 C26 32, 34 22, 45 34 C55 29, 75 29, 85 34 C96 22, 104 32, 102 55 C108 75, 95 98, 65 98 C35 98, 22 75, 28 55 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M34 38 L39 30 L43 37 Z" fill="#ffb3c1"/>
+    <path d="M96 38 L91 30 L87 37 Z" fill="#ffb3c1"/>
+    <path d="M44 62 Q50 56 56 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <path d="M74 62 Q80 56 86 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <path d="M38 68 Q34 76 38 80 Q42 76 38 68 Z" fill="#72efdd"/>
+    <ellipse cx="42" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.85"/>
+    <ellipse cx="88" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.85"/>
+    <path d="M59 73 Q65 69 71 73" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M78 112 C95 108, 105 118, 92 125 C82 128, 74 122, 78 112 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4"/>
+    <line x1="98" y1="115" x2="118" y2="90" stroke="#06d6a0" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="118" cy="88" r="9" fill="#ff4d6d" stroke="#4a3b36" stroke-width="3"/>
+    <circle cx="118" cy="88" r="3.5" fill="#ffd166"/>
+  </g>
+  <g transform="translate(155, 22)">
+    <path d="M92 138 Q115 135 118 143 Q115 148 90 144" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4" stroke-linecap="round"/>
+    <path d="M32 95 C22 115, 22 142, 38 145 L86 145 C100 142, 100 115, 90 95 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M26 55 C24 34, 34 25, 44 35 C55 30, 73 30, 84 35 C94 25, 104 34, 102 55 C107 76, 94 98, 64 98 C34 98, 21 76, 26 55 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M55 32 L55 42 M64 31 L64 43 M73 32 L73 42" stroke="#7f797e" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="88,30 77,22 77,37" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
+    <polygon points="88,30 99,22 99,37" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
+    <circle cx="88" cy="30" r="4" fill="#ff4d6d" stroke="#4a3b36" stroke-width="2"/>
+    <line x1="42" y1="52" x2="54" y2="57" stroke="#4a3b36" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="86" y1="52" x2="74" y2="57" stroke="#4a3b36" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="48" cy="63" r="4" fill="#4a3b36"/>
+    <circle cx="80" cy="63" r="4" fill="#4a3b36"/>
+    <ellipse cx="40" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.9"/>
+    <ellipse cx="88" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.9"/>
+    <path d="M58 74 Q64 69 70 74" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M44 115 Q64 122 82 115" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+</div>
+<h1>I'm So Sorry, My Love 🥺</h1>
+<p class="subtitle">Please don't stay mad at me on New Year's Eve... I have something to tell you.</p>
+<div class="btn-area">
+<button class="btn-primary" id="btnForgive1">Ok fine I will listen ❤️</button>
+<button class="btn-runaway" id="btnNo1">I don't wanna listen 😤</button>
+</div>
+</div>
+
+<div class="screen hidden" id="screen2">
+<h1>From My Heart 💌</h1>
+<div class="message-box" id="wordContainer"></div>
+<div class="btn-area hidden" id="screen2Btns">
+<button class="btn-primary" id="btnComeBack">Ok, I will come back ❤️</button>
+<button class="btn-runaway" id="btnNo2">I don't wanna talk 🙈</button>
+</div>
+</div>
+
+<div class="screen hidden" id="screen3">
+<div class="scene hug-pulse">
+<svg viewBox="0 0 300 190" width="100%" height="100%">
+  <path d="M68 25 C68 19, 60 19, 60 25 C60 19, 52 19, 52 25 C52 33, 60 39, 60 39 C60 39, 68 33, 68 25 Z" fill="#ff4d6d"/>
+  <path d="M168 34 C168 30, 162 30, 162 34 C162 30, 156 30, 156 34 C156 40, 162 44, 162 44 C162 44, 168 40, 168 34 Z" fill="#ff4d6d"/>
+  <path d="M248 25 C248 19, 240 19, 240 25 C240 19, 232 19, 232 25 C232 33, 240 39, 240 39 C240 39, 248 33, 248 25 Z" fill="#ff4d6d"/>
+  <ellipse cx="150" cy="172" rx="105" ry="10" fill="rgba(0,0,0,0.22)"/>
+  <g transform="translate(42, 26)">
+    <path d="M25 90 C15 112, 16 140, 34 142 L95 142 C108 140, 108 112, 96 90 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M20 52 C18 30, 30 20, 42 30 C54 25, 74 25, 86 30 C98 20, 110 30, 108 52 C113 74, 98 96, 64 96 C30 96, 15 74, 20 52 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M54 27 L54 38 M64 26 L64 39 M74 27 L74 38" stroke="#7f797e" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M36 62 Q43 54 50 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <path d="M74 62 Q81 54 88 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.9"/>
+    <ellipse cx="90" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.9"/>
+    <path d="M54 68 Q58 73 62 68 Q66 73 70 68" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M58 71 C58 78, 66 78, 66 71 Z" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
+    <path d="M44 106 C38 122, 48 134, 56 126" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M76 106 C82 122, 72 134, 64 126" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(122, 24)">
+    <path d="M32 92 C22 114, 24 142, 42 144 L98 144 C114 142, 114 114, 102 92 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M24 54 C22 32, 34 22, 46 32 C58 27, 78 27, 90 32 C102 22, 114 32, 112 54 C117 76, 102 98, 68 98 C34 98, 19 76, 24 54 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M32 36 L37 28 L42 35 Z" fill="#ffb3c1"/>
+    <path d="M104 36 L99 28 L94 35 Z" fill="#ffb3c1"/>
+    <path d="M34 62 Q41 54 48 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="44" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.85"/>
+    <path d="M32 106 C14 102, 10 116, 28 120" fill="#ffffff" stroke="#4a3b36" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M106 136 C122 136, 122 146, 104 146" fill="#ffffff" stroke="#4a3b36" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
+</svg>
+</div>
+<h1>Happy New Year, My Everything! 🎆🥂</h1>
+<p class="subtitle">Thank you for forgiving me. Here is to another wonderful year together! ❤️</p>
+</div>
+
+<script>
+
+// Soft floating hearts in the background.
+(function addFloatingHearts() {
+  const symbols = ['♡', '♥', 'ღ'];
+  for (let i = 0; i < 26; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.textContent = symbols[i % symbols.length];
+    heart.style.left = (Math.random() * 100) + 'vw';
+    heart.style.fontSize = (14 + Math.random() * 22) + 'px';
+    heart.style.animationDuration = (8 + Math.random() * 11) + 's';
+    heart.style.animationDelay = (-Math.random() * 19) + 's';
+    document.body.appendChild(heart);
+  }
+})();
+
+const loveMessage = `Aqsaaa I know tum bhot gussa ho mere se lekin please ignore nhi Krna 
+Lekin filhaal yeh baat nhi krta mai 
+Mai bus tumko wish Krna chahta tha 
+Hogaya New year agaya and tum chale gaye mere se durr 🙂
+Khair yeh New year me total 365 days hai and I dont know aane Wale din kya hoge kaise hoge but 
+I wish tumhaare liye yeh din bhot ache ho jaye 
+Tumhare exams ache se clear ho 🤗
+Jaise tum chahte ho tumko ek bhot bhot achi job lag jaye Yahi aas paas me hi lagg jaye toh bhot behtar hoga haina 
+I wish ki tum khush raho Bhot khush raho 💓🤗
+Tumko jitne gum mile hai un sab se zyada tumko khushiya mile 
+New year haina waise toh mai dua karna nhi choduga tumhaare liye ki tumhare saath acha ho 
+Allah tumko hamesha har jaadu tona karni bala pareshani hasad jalan se mehfooz rakhe allah tala tumko hamesha tandroost rakhe 🥹kabhi tumko takleef naa tumhare saare dard meko dede mai sehluga lekin aqsaa ko dard naa de  🤗
+Uk maine kabhi nhi socha tha ki aise sab hojayega apne bich me 😖😓
+Mai chahta hu ki tum bhot khush raho 
+Lekin mai chahta tha ki Mai tumko bhot khush rakhu 
+Lekin maine hi sab bigaad diya khair 
+Jaaaan jaan kehne k liye sorry lekin naaa 
+Tbh bhot tadap raha hu tumhare bagair mai 😖😖🥺
+Bhot yaad aari hai tumhari 😞
+And uk meko sahi me nhi pata tha jaan ki tumhari tabyet kharab hai warna mai tumko itna pareshan nhi krta 
+Lekin please ho ske toh wapis ajao please meko maaf krdo mumma please maine yeh sab sirf tumhare liye banaya hu. please meri jaaan wapis ajao bhot khush the hum dono saath me🥺🥺😣 dekho naa abhi kaise hogaye hai jaan wapis ajao jaan please 🥺 😭😭
+I never want to start a New year With you upset at me. You mean the entire world to me, and I promise to always listen, care, and make you smile. Please forgive me?"`;
+function makeRunaway(btn, safeBtn) {
+function moveButton(e) {
+if (e) e.preventDefault();
+btn.style.position = 'fixed';
+const maxX = Math.max(20, window.innerWidth - btn.offsetWidth - 20);
+const maxY = Math.max(20, window.innerHeight - btn.offsetHeight - 20);
+const randomX = 20 + Math.floor(Math.random() * Math.max(1, maxX - 20));
+const randomY = 20 + Math.floor(Math.random() * Math.max(1, maxY - 20));
+btn.style.left = randomX + 'px';
+btn.style.top = randomY + 'px';
+}
+btn.addEventListener('pointerenter', moveButton);
+btn.addEventListener('touchstart', moveButton, { passive: false });
+btn.addEventListener('click', function(e) {
+  e.preventDefault();
+  moveButton(e);
+});
+}
+const btnForgive1 = document.getElementById('btnForgive1');
+const btnNo1 = document.getElementById('btnNo1');
+makeRunaway(btnNo1, btnForgive1);
+btnForgive1.addEventListener('click', function() {
+document.getElementById('screen1').classList.add('hidden');
+btnNo1.classList.add('hidden');
+document.getElementById('screen2').classList.remove('hidden');
+showWords();
+});
+function showWords() {
+const container = document.getElementById('wordContainer');
+const words = loveMessage.split(' ');
+let i = 0;
+const interval = setInterval(function() {
+if (i < words.length) {
+// Keep following the newest text only while the reader is already near the bottom.
+const distanceFromBottom = container.scrollHeight - container.clientHeight - container.scrollTop;
+const shouldFollowText = distanceFromBottom <= 24;
+const span = document.createElement('span');
+span.textContent = words[i];
+span.className = 'word';
+container.appendChild(span);
+if (shouldFollowText) container.scrollTop = container.scrollHeight;
+i++;
+} else {
+clearInterval(interval);
+setTimeout(function() {
+document.getElementById('screen2Btns').classList.remove('hidden');
+makeRunaway(document.getElementById('btnNo2'), document.getElementById('btnComeBack'));
+}, 400);
+}
+}, 420);
+}
+const btnComeBack = document.getElementById('btnComeBack');
+const btnNo2 = document.getElementById('btnNo2');
+btnComeBack.addEventListener('click', function() {
+document.getElementById('screen2').classList.add('hidden');
+btnNo2.classList.add('hidden');
+document.getElementById('screen3').classList.remove('hidden');
+startConfetti();
+});
+function startConfetti() {
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const pieces = Array.from({ length: 130 }, function() {
+return {
+x: Math.random() * canvas.width,
+y: Math.random() * canvas.height - canvas.height,
+r: Math.random() * 6 + 4,
+d: Math.random() * 4 + 2,
+color: ['#ff4d6d', '#ffd166', '#06d6a0', '#ff85a1', '#ffffff'][Math.floor(Math.random() * 5)]
+};
+});
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+pieces.forEach(function(p) {
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+ctx.fillStyle = p.color;
+ctx.fill();
+p.y += p.d;
+if (p.y > canvas.height) p.y = -10;
+});
+requestAnimationFrame(draw);
+}
+draw();
+  }
+  </script>
+</body>
+</html>
+
