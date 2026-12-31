@@ -14,27 +14,10 @@ h1 { font-size: 24px; margin-bottom: 12px; color: #ffd166; }
 .scene { margin: 0 auto 14px; width: 270px; height: 175px; }
 .float-slow { animation: float 2.6s ease-in-out infinite; }
 .hug-pulse { animation: pulse 1.8s ease-in-out infinite; }
-
-/* Scrollable Word-by-Word Container */
-.message-box {
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 18px;
-  padding: 18px;
-  height: 210px;
-  max-height: 210px;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  text-align: left;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #fff;
-  margin-bottom: 22px;
-}
+.message-box { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 18px; padding: 18px; height: 220px; max-height: 220px; overflow-y: auto; scroll-behavior: smooth; text-align: left; font-size: 15.5px; line-height: 1.7; color: #fff; margin-bottom: 22px; }
 .message-box::-webkit-scrollbar { width: 6px; }
 .message-box::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.08); border-radius: 10px; }
 .message-box::-webkit-scrollbar-thumb { background: rgba(255, 117, 143, 0.75); border-radius: 10px; }
-
 .word { display: inline-block; opacity: 0; transform: translateY(6px); animation: wordAppear 0.35s forwards; margin-right: 5px; }
 .btn-area { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 110px; justify-content: center; }
 button { padding: 13px 24px; font-size: 15px; font-weight: 600; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.2s, background 0.2s; z-index: 5; }
@@ -51,64 +34,41 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-ev
 <body>
 <canvas id="confetti"></canvas>
 
-<!-- SCREEN 1: White Chibi Apologizing to Grey Chibi -->
 <div class="screen" id="screen1">
 <div class="scene float-slow">
 <svg viewBox="0 0 300 190" width="100%" height="100%">
-  <!-- Shadow -->
   <ellipse cx="150" cy="172" rx="115" ry="10" fill="rgba(0,0,0,0.22)"/>
-
-  <!-- White Chibi (Left, pleading with pink cheeks & flower) -->
   <g transform="translate(18, 22)">
-    <!-- Body -->
     <path d="M35 95 C25 115, 25 142, 42 145 L88 145 C102 142, 102 115, 92 95 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
-    <!-- Head & Ears -->
     <path d="M28 55 C26 32, 34 22, 45 34 C55 29, 75 29, 85 34 C96 22, 104 32, 102 55 C108 75, 95 98, 65 98 C35 98, 22 75, 28 55 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
-    <!-- Inner Ears -->
     <path d="M34 38 L39 30 L43 37 Z" fill="#ffb3c1"/>
     <path d="M96 38 L91 30 L87 37 Z" fill="#ffb3c1"/>
-    <!-- Pleading Eyes -->
     <path d="M44 62 Q50 56 56 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
     <path d="M74 62 Q80 56 86 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
-    <!-- Teardrop -->
     <path d="M38 68 Q34 76 38 80 Q42 76 38 68 Z" fill="#72efdd"/>
-    <!-- Pink Cheeks -->
     <ellipse cx="42" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.85"/>
     <ellipse cx="88" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.85"/>
-    <!-- Wavy Sad Mouth -->
     <path d="M59 73 Q65 69 71 73" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-    <!-- Pleading Paws holding Flower -->
     <path d="M78 112 C95 108, 105 118, 92 125 C82 128, 74 122, 78 112 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4"/>
     <line x1="98" y1="115" x2="118" y2="90" stroke="#06d6a0" stroke-width="4" stroke-linecap="round"/>
     <circle cx="118" cy="88" r="9" fill="#ff4d6d" stroke="#4a3b36" stroke-width="3"/>
     <circle cx="118" cy="88" r="3.5" fill="#ffd166"/>
   </g>
-
-  <!-- Grey Tabby Chibi (Right, pouting/angry with pink bow) -->
   <g transform="translate(155, 22)">
-    <!-- Tail -->
     <path d="M92 138 Q115 135 118 143 Q115 148 90 144" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4" stroke-linecap="round"/>
-    <!-- Body -->
     <path d="M32 95 C22 115, 22 142, 38 145 L86 145 C100 142, 100 115, 90 95 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
-    <!-- Head & Folded Ears -->
     <path d="M26 55 C24 34, 34 25, 44 35 C55 30, 73 30, 84 35 C94 25, 104 34, 102 55 C107 76, 94 98, 64 98 C34 98, 21 76, 26 55 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
-    <!-- Tabby Stripes -->
     <path d="M55 32 L55 42 M64 31 L64 43 M73 32 L73 42" stroke="#7f797e" stroke-width="3.5" stroke-linecap="round"/>
-    <!-- Cute Pink Bow -->
     <polygon points="88,30 77,22 77,37" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
     <polygon points="88,30 99,22 99,37" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
     <circle cx="88" cy="30" r="4" fill="#ff4d6d" stroke="#4a3b36" stroke-width="2"/>
-    <!-- Angry Eyebrows & Eyes -->
     <line x1="42" y1="52" x2="54" y2="57" stroke="#4a3b36" stroke-width="3.5" stroke-linecap="round"/>
     <line x1="86" y1="52" x2="74" y2="57" stroke="#4a3b36" stroke-width="3.5" stroke-linecap="round"/>
     <circle cx="48" cy="63" r="4" fill="#4a3b36"/>
     <circle cx="80" cy="63" r="4" fill="#4a3b36"/>
-    <!-- Pink Cheeks -->
     <ellipse cx="40" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.9"/>
     <ellipse cx="88" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.9"/>
-    <!-- Pout Mouth -->
     <path d="M58 74 Q64 69 70 74" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-    <!-- Crossed Little Arms -->
     <path d="M44 115 Q64 122 82 115" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
   </g>
 </svg>
@@ -121,7 +81,6 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-ev
 </div>
 </div>
 
-<!-- SCREEN 2: Scrollable Word-by-Word Paragraph -->
 <div class="screen hidden" id="screen2">
 <h1>From My Heart 💌</h1>
 <div class="message-box" id="wordContainer"></div>
@@ -131,110 +90,44 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-ev
 </div>
 </div>
 
-<!-- SCREEN 3: Hugging Chibi Couple (Matching Your Image) -->
 <div class="screen hidden" id="screen3">
 <div class="scene hug-pulse">
 <svg viewBox="0 0 300 190" width="100%" height="100%">
-  <!-- Floating Hearts -->
   <path d="M68 25 C68 19, 60 19, 60 25 C60 19, 52 19, 52 25 C52 33, 60 39, 60 39 C60 39, 68 33, 68 25 Z" fill="#ff4d6d"/>
   <path d="M168 34 C168 30, 162 30, 162 34 C162 30, 156 30, 156 34 C156 40, 162 44, 162 44 C162 44, 168 40, 168 34 Z" fill="#ff4d6d"/>
   <path d="M248 25 C248 19, 240 19, 240 25 C240 19, 232 19, 232 25 C232 33, 240 39, 240 39 C240 39, 248 33, 248 25 Z" fill="#ff4d6d"/>
-
-  <!-- Ground Shadow -->
   <ellipse cx="150" cy="172" rx="105" ry="10" fill="rgba(0,0,0,0.22)"/>
-
-  <!-- Grey Tabby Chibi (Left, happy & blushing) -->
   <g transform="translate(42, 26)">
-    <!-- Body -->
     <path d="M25 90 C15 112, 16 140, 34 142 L95 142 C108 140, 108 112, 96 90 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
-    <!-- Head & Folded Ears -->
     <path d="M20 52 C18 30, 30 20, 42 30 C54 25, 74 25, 86 30 C98 20, 110 30, 108 52 C113 74, 98 96, 64 96 C30 96, 15 74, 20 52 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
-    <!-- Tabby Stripes -->
     <path d="M54 27 L54 38 M64 26 L64 39 M74 27 L74 38" stroke="#7f797e" stroke-width="3.8" stroke-linecap="round"/>
-    <!-- Happy Curved Eyes -->
     <path d="M36 62 Q43 54 50 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
     <path d="M74 62 Q81 54 88 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
-    <!-- Pink Cheeks -->
     <ellipse cx="34" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.9"/>
     <ellipse cx="90" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.9"/>
-    <!-- Happy Cat Mouth & Little Tongue -->
     <path d="M54 68 Q58 73 62 68 Q66 73 70 68" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
     <path d="M58 71 C58 78, 66 78, 66 71 Z" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
-    <!-- Front Paws -->
     <path d="M44 106 C38 122, 48 134, 56 126" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
-Happy New Year, My Everything! 🎆🥂
-Thank you for coming back to me! You are the best part of my life, and I promise to always keep you smiling in 2027. I love you endlessly! ❤️
-const myMessage = "Aqsaaa I know tum bhot gussa ho mere se lekin please ignore nhi Krna 
-Lekin filhaal yeh baat nhi krta mai 
-Mai bus tumko wish Krna chahta tha 
-Hogaya new year agaya and tum chale gaye mere se durr 🙂
-Khair yeh new year me total 365 days hai and I don't know aane Wale din kya hoge kaise hoge but 
-I wish tumhaare liye yeh din bhot ache ho jaye 
-Tumhare exams ache se clear ho 🤗
-Jaise tum chahte ho tumko ek bhot bhot achi job lag jaye Yahi aas paas me hi lagg jaye toh bhot behtar hoga haina 
-I wish ki tum khush raho Bhot khush raho 💓🤗
-Tumko jitne gum mile hai un sab se zyada tumko khushiya mile 
-New year haina waise toh mai dua karna nhi choduga tumhaare liye ki tumhare saath acha ho 
-Allah tumko hamesha har jaadu tona karni bala pareshani hasad jalan se mehfooz rakhe allah tala tumko hamesha tandroost rakhe 🥹kabhi tumko takleef naa tumhare saare dard meko dede mai sehluga lekin aqsaa ko dard naa de  🤗
-Uk maine kabhi nhi socha tha ki aise sab hojayega apne bich me 😖😓
-Mai chahta hu ki tum bhot khush raho 
-Lekin mai chahta tha ki Mai tumko bhot khush rakhu 
-Lekin maine hi sab bigaad diya khair 
-Jaaaan jaan kehne k liye sorry lekin naaa 
-Tbh bhot tadap raha hu tumhare bagair mai 😖😖🥺
-Bhot yaad aari hai tumhari 😞
-And uk meko sahi me nhi pata tha jaan ki tumhari tabyet kharab hai warna mai tumko itna pareshan nhi krta 
-Lekin please ho ske toh wapis ajao 🥺🥺😣
-Aree sorry mai bhi kaha yeh sab baate karra hu 
-I wish you a happy happy happy happiest new year aqsaa meri jaan 🤗🤗💞❤️"function makeRunaway(runBtn, safeBtn) {
-function moveSafe() {
-const padding = 20;
-const maxX = window.innerWidth - runBtn.offsetWidth - padding;
-const maxY = window.innerHeight - runBtn.offsetHeight - padding;
-const safeRect = safeBtn.getBoundingClientRect();
-let newX, newY, overlaps, attempts = 0;
-do {
-newX = Math.max(padding, Math.floor(Math.random() * maxX));
-newY = Math.max(padding, Math.floor(Math.random() * maxY));
-overlaps = !(newX + runBtn.offsetWidth < safeRect.left - 20 || newX > safeRect.right + 20 || newY + runBtn.offsetHeight < safeRect.top - 20 || newY > safeRect.bottom + 20);
-attempts++;
-} while (overlaps && attempts < 100);
-runBtn.style.position = 'fixed';
-runBtn.style.left = newX + 'px';
-runBtn.style.top = newY + 'px';
-}
-runBtn.addEventListener('click', (e) => { e.preventDefault(); moveSafe(); });
-runBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveSafe(); });
-}
-const btnForgive1 = document.getElementById('btnForgive1');
-const btnNo1 = document.getElementById('btnNo1');
-makeRunaway(btnNo1, btnForgive1);
-btnForgive1.addEventListener('click', () => {
-document.getElementById('screen1').classList.add('hidden');
-btnNo1.classList.add('hidden');
-document.getElementById('screen2').classList.remove('hidden');
-playWordByWord();
-});
-function playWordByWord() {
-const container = document.getElementById('wordContainer');
-const words = myMessage.split(' ');
-let index = 0;
-const interval = setInterval(() => {
-if (index < words.length) {
-const span = document.createElement('span');
-span.textContent = words[index];
-span.className = 'word';
-container.appendChild(span);
-container.scrollTop = container.scrollHeight;
-index++;
-} else {
-clearInterval(interval);
-setTimeout(() => {
-document.getElementById('screen2Btns').classList.remove('hidden');
+    <path d="M76 106 C82 122, 72 134, 64 126" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(122, 24)">
+    <path d="M32 92 C22 114, 24 142, 42 144 L98 144 C114 142, 114 114, 102 92 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M24 54 C22 32, 34 22, 46 32 C58 27, 78 27, 90 32 C102 22, 114 32, 112 54 C117 76, 102 98, 68 98 C34 98, 19 76, 24 54 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M32 36 L37 28 L42 35 Z" fill="#ffb3c1"/>
+    <path d="M104 36 L99 28 L94 35 Z" fill="#ffb3c1"/>
+    <path d="M34 62 Q41 54 48 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="44" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.85"/>
+    <path d="M32 106 C14 102, 10 116, 28 120" fill="#ffffff" stroke="#4a3b36" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M106 136 C122 136, 122 146, 104 146" fill="#ffffff" stroke="#4a3b36" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
+</svg>
+</div>
+<h1>Happy New Year, My Everything! 🎆🥂</h1>
+move('hidden');
 makeRunaway(document.getElementById('btnNo2'), document.getElementById('btnComeBack'));
 }, 400);
 }
-}, 260);
+}, 240);
 }
 const btnComeBack = document.getElementById('btnComeBack');
 const btnNo2 = document.getElementById('btnNo2');
