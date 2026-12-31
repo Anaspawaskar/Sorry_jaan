@@ -7,14 +7,34 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 body { background: linear-gradient(135deg, #1b0c2e 0%, #3d1766 50%, #9b2265 100%); color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px; overflow: hidden; }
-.screen { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 26px; padding: 32px 24px; max-width: 450px; width: 100%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); position: relative; z-index: 2; animation: fadeIn 0.6s ease; }
+.screen { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 26px; padding: 30px 22px; max-width: 450px; width: 100%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); position: relative; z-index: 2; animation: fadeIn 0.6s ease; }
 .hidden { display: none !important; }
 h1 { font-size: 24px; margin-bottom: 12px; color: #ffd166; }
 .subtitle { font-size: 15px; color: #f3e8ff; margin-bottom: 22px; line-height: 1.5; }
-.scene { margin: 0 auto 18px; width: 260px; height: 150px; }
+.scene { margin: 0 auto 14px; width: 270px; height: 175px; }
 .float-slow { animation: float 2.6s ease-in-out infinite; }
 .hug-pulse { animation: pulse 1.8s ease-in-out infinite; }
-.message-box { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 18px; padding: 20px; min-height: 150px; text-align: left; font-size: 16px; line-height: 1.7; color: #fff; margin-bottom: 24px; }
+
+/* Scrollable Word-by-Word Container */
+.message-box {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 18px;
+  height: 210px;
+  max-height: 210px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #fff;
+  margin-bottom: 22px;
+}
+.message-box::-webkit-scrollbar { width: 6px; }
+.message-box::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.08); border-radius: 10px; }
+.message-box::-webkit-scrollbar-thumb { background: rgba(255, 117, 143, 0.75); border-radius: 10px; }
+
 .word { display: inline-block; opacity: 0; transform: translateY(6px); animation: wordAppear 0.35s forwards; margin-right: 5px; }
 .btn-area { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 110px; justify-content: center; }
 button { padding: 13px 24px; font-size: 15px; font-weight: 600; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.2s, background 0.2s; z-index: 5; }
@@ -30,46 +50,67 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-ev
 </head>
 <body>
 <canvas id="confetti"></canvas>
+
+<!-- SCREEN 1: White Chibi Apologizing to Grey Chibi -->
 <div class="screen" id="screen1">
 <div class="scene float-slow">
-<svg viewBox="0 0 280 160" width="100%" height="100%">
-<g transform="translate(20, 20)">
-<circle cx="25" cy="25" r="14" fill="#222"/>
-<circle cx="75" cy="25" r="14" fill="#222"/>
-<ellipse cx="50" cy="95" rx="34" ry="30" fill="#fff"/>
-<path d="M22 80 Q50 95 78 80" stroke="#222" stroke-width="14" fill="none" stroke-linecap="round"/>
-<circle cx="50" cy="52" r="34" fill="#fff"/>
-<ellipse cx="37" cy="48" rx="9" ry="11" transform="rotate(-15 37 48)" fill="#222"/>
-<ellipse cx="63" cy="48" rx="9" ry="11" transform="rotate(15 63 48)" fill="#222"/>
-<circle cx="39" cy="45" r="3" fill="#fff"/>
-<circle cx="61" cy="45" r="3" fill="#fff"/>
-<path d="M28 58 Q25 65 28 68 Q31 65 28 58" fill="#4cc9f0"/>
-<ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#222"/>
-<path d="M44 70 Q50 65 56 70" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<line x1="82" y1="88" x2="108" y2="68" stroke="#06d6a0" stroke-width="3"/>
-<circle cx="108" cy="68" r="7" fill="#ff4d6d"/>
-<circle cx="108" cy="68" r="3" fill="#ffd166"/>
-</g>
-<g transform="translate(155, 20)">
-<circle cx="25" cy="25" r="14" fill="#222"/>
-<circle cx="75" cy="25" r="14" fill="#222"/>
-<polygon points="75,18 63,10 63,26" fill="#ff758f"/>
-<polygon points="75,18 87,10 87,26" fill="#ff758f"/>
-<circle cx="75" cy="18" r="4" fill="#ff4d6d"/>
-<ellipse cx="50" cy="95" rx="34" ry="30" fill="#fff"/>
-<path d="M22 80 Q50 95 78 80" stroke="#222" stroke-width="14" fill="none" stroke-linecap="round"/>
-<circle cx="50" cy="52" r="34" fill="#fff"/>
-<ellipse cx="37" cy="50" rx="9" ry="10" fill="#222"/>
-<ellipse cx="63" cy="50" rx="9" ry="10" fill="#222"/>
-<circle cx="35" cy="48" r="2.5" fill="#fff"/>
-<circle cx="61" cy="48" r="2.5" fill="#fff"/>
-<line x1="28" y1="36" x2="45" y2="42" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-<line x1="72" y1="36" x2="55" y2="42" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="27" cy="60" rx="5" ry="3" fill="#ff8fa3" opacity="0.8"/>
-<ellipse cx="73" cy="60" rx="5" ry="3" fill="#ff8fa3" opacity="0.8"/>
-<ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#222"/>
-<path d="M44 71 Q50 66 56 71" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-</g>
+<svg viewBox="0 0 300 190" width="100%" height="100%">
+  <!-- Shadow -->
+  <ellipse cx="150" cy="172" rx="115" ry="10" fill="rgba(0,0,0,0.22)"/>
+
+  <!-- White Chibi (Left, pleading with pink cheeks & flower) -->
+  <g transform="translate(18, 22)">
+    <!-- Body -->
+    <path d="M35 95 C25 115, 25 142, 42 145 L88 145 C102 142, 102 115, 92 95 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Head & Ears -->
+    <path d="M28 55 C26 32, 34 22, 45 34 C55 29, 75 29, 85 34 C96 22, 104 32, 102 55 C108 75, 95 98, 65 98 C35 98, 22 75, 28 55 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Inner Ears -->
+    <path d="M34 38 L39 30 L43 37 Z" fill="#ffb3c1"/>
+    <path d="M96 38 L91 30 L87 37 Z" fill="#ffb3c1"/>
+    <!-- Pleading Eyes -->
+    <path d="M44 62 Q50 56 56 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <path d="M74 62 Q80 56 86 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <!-- Teardrop -->
+    <path d="M38 68 Q34 76 38 80 Q42 76 38 68 Z" fill="#72efdd"/>
+    <!-- Pink Cheeks -->
+    <ellipse cx="42" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.85"/>
+    <ellipse cx="88" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.85"/>
+    <!-- Wavy Sad Mouth -->
+    <path d="M59 73 Q65 69 71 73" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <!-- Pleading Paws holding Flower -->
+    <path d="M78 112 C95 108, 105 118, 92 125 C82 128, 74 122, 78 112 Z" fill="#ffffff" stroke="#4a3b36" stroke-width="4"/>
+    <line x1="98" y1="115" x2="118" y2="90" stroke="#06d6a0" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="118" cy="88" r="9" fill="#ff4d6d" stroke="#4a3b36" stroke-width="3"/>
+    <circle cx="118" cy="88" r="3.5" fill="#ffd166"/>
+  </g>
+
+  <!-- Grey Tabby Chibi (Right, pouting/angry with pink bow) -->
+  <g transform="translate(155, 22)">
+    <!-- Tail -->
+    <path d="M92 138 Q115 135 118 143 Q115 148 90 144" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4" stroke-linecap="round"/>
+    <!-- Body -->
+    <path d="M32 95 C22 115, 22 142, 38 145 L86 145 C100 142, 100 115, 90 95 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Head & Folded Ears -->
+    <path d="M26 55 C24 34, 34 25, 44 35 C55 30, 73 30, 84 35 C94 25, 104 34, 102 55 C107 76, 94 98, 64 98 C34 98, 21 76, 26 55 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Tabby Stripes -->
+    <path d="M55 32 L55 42 M64 31 L64 43 M73 32 L73 42" stroke="#7f797e" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Cute Pink Bow -->
+    <polygon points="88,30 77,22 77,37" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
+    <polygon points="88,30 99,22 99,37" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
+    <circle cx="88" cy="30" r="4" fill="#ff4d6d" stroke="#4a3b36" stroke-width="2"/>
+    <!-- Angry Eyebrows & Eyes -->
+    <line x1="42" y1="52" x2="54" y2="57" stroke="#4a3b36" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="86" y1="52" x2="74" y2="57" stroke="#4a3b36" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="48" cy="63" r="4" fill="#4a3b36"/>
+    <circle cx="80" cy="63" r="4" fill="#4a3b36"/>
+    <!-- Pink Cheeks -->
+    <ellipse cx="40" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.9"/>
+    <ellipse cx="88" cy="73" rx="8" ry="5.5" fill="#ffb3c1" opacity="0.9"/>
+    <!-- Pout Mouth -->
+    <path d="M58 74 Q64 69 70 74" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <!-- Crossed Little Arms -->
+    <path d="M44 115 Q64 122 82 115" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
 </svg>
 </div>
 <h1>I'm So Sorry, My Love 🥺</h1>
@@ -79,6 +120,8 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-ev
 <button class="btn-runaway" id="btnNo1">I don't wanna listen 😤</button>
 </div>
 </div>
+
+<!-- SCREEN 2: Scrollable Word-by-Word Paragraph -->
 <div class="screen hidden" id="screen2">
 <h1>From My Heart 💌</h1>
 <div class="message-box" id="wordContainer"></div>
@@ -87,90 +130,86 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-ev
 <button class="btn-runaway" id="btnNo2">I don't wanna talk 🙈</button>
 </div>
 </div>
+
+<!-- SCREEN 3: Hugging Chibi Couple (Matching Your Image) -->
 <div class="screen hidden" id="screen3">
 <div class="scene hug-pulse">
-<svg viewBox="0 0 280 160" width="100%" height="100%">
-<text x="128" y="25" font-size="22">❤️</text>
-<text x="85" y="40" font-size="16">💖</text>
-<text x="175" y="40" font-size="16">💖</text>
-<g transform="translate(55, 28)">
-<circle cx="24" cy="24" r="13" fill="#222"/>
-<circle cx="70" cy="24" r="13" fill="#222"/>
-<ellipse cx="48" cy="92" rx="32" ry="28" fill="#fff"/>
-<circle cx="48" cy="50" r="32" fill="#fff"/>
-<path d="M30 48 Q36 41 42 48" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M54 48 Q60 41 66 48" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="48" cy="58" rx="4.5" ry="3" fill="#222"/>
-<path d="M42 65 Q48 72 54 65" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-</g>
-<g transform="translate(125, 28)">
-<circle cx="24" cy="24" r="13" fill="#222"/>
-<circle cx="70" cy="24" r="13" fill="#222"/>
-<polygon points="70,17 59,9 59,25" fill="#ff758f"/>
-<polygon points="70,17 81,9 81,25" fill="#ff758f"/>
-<circle cx="70" cy="17" r="3.5" fill="#ff4d6d"/>
-<ellipse cx="48" cy="92" rx="32" ry="28" fill="#fff"/>
-<circle cx="48" cy="50" r="32" fill="#fff"/>
-<path d="M30 48 Q36 41 42 48" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M54 48 Q60 41 66 48" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="28" cy="56" rx="5" ry="3" fill="#ff8fa3"/>
-<ellipse cx="68" cy="56" rx="5" ry="3" fill="#ff8fa3"/>
-<ellipse cx="48" cy="58" rx="4.5" ry="3" fill="#222"/>
-<path d="M42 65 Q48 72 54 65" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-</g>
-<path d="M85 108 Q135 122 165 102" stroke="#222" stroke-width="13" fill="none" stroke-linecap="round"/>
-<path d="M192 108 Q145 122 115 102" stroke="#222" stroke-width="13" fill="none" stroke-linecap="round"/>
-</svg>
-</div>
-<h1>Happy New Year, My Everything! 🎆🥂</h1>
-<p class="subtitle">Thank you for coming back to me! You are the best part of my life, and I promise to always keep you smiling in 2027. I love you endlessly! ❤️</p>
-</div>
-<script>
+<svg viewBox="0 0 300 190" width="100%" height="100%">
+  <!-- Floating Hearts -->
+  <path d="M68 25 C68 19, 60 19, 60 25 C60 19, 52 19, 52 25 C52 33, 60 39, 60 39 C60 39, 68 33, 68 25 Z" fill="#ff4d6d"/>
+  <path d="M168 34 C168 30, 162 30, 162 34 C162 30, 156 30, 156 34 C156 40, 162 44, 162 44 C162 44, 168 40, 168 34 Z" fill="#ff4d6d"/>
+  <path d="M248 25 C248 19, 240 19, 240 25 C240 19, 232 19, 232 25 C232 33, 240 39, 240 39 C240 39, 248 33, 248 25 Z" fill="#ff4d6d"/>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="150" cy="172" rx="105" ry="10" fill="rgba(0,0,0,0.22)"/>
+
+  <!-- Grey Tabby Chibi (Left, happy & blushing) -->
+  <g transform="translate(42, 26)">
+    <!-- Body -->
+    <path d="M25 90 C15 112, 16 140, 34 142 L95 142 C108 140, 108 112, 96 90 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Head & Folded Ears -->
+    <path d="M20 52 C18 30, 30 20, 42 30 C54 25, 74 25, 86 30 C98 20, 110 30, 108 52 C113 74, 98 96, 64 96 C30 96, 15 74, 20 52 Z" fill="#b8b2b6" stroke="#4a3b36" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Tabby Stripes -->
+    <path d="M54 27 L54 38 M64 26 L64 39 M74 27 L74 38" stroke="#7f797e" stroke-width="3.8" stroke-linecap="round"/>
+    <!-- Happy Curved Eyes -->
+    <path d="M36 62 Q43 54 50 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <path d="M74 62 Q81 54 88 62" stroke="#4a3b36" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <!-- Pink Cheeks -->
+    <ellipse cx="34" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.9"/>
+    <ellipse cx="90" cy="73" rx="9" ry="6" fill="#ffb3c1" opacity="0.9"/>
+    <!-- Happy Cat Mouth & Little Tongue -->
+    <path d="M54 68 Q58 73 62 68 Q66 73 70 68" stroke="#4a3b36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M58 71 C58 78, 66 78, 66 71 Z" fill="#ff758f" stroke="#4a3b36" stroke-width="2.5"/>
+    <!-- Front Paws -->
+    <path d="M44 106 C38 122, 48 134, 56 126" stroke="#4a3b36" stroke-width="4" fill="none" stroke-linecap="round"/>
+Happy New Year, My Everything! 🎆🥂
+Thank you for coming back to me! You are the best part of my life, and I promise to always keep you smiling in 2027. I love you endlessly! ❤️
 const myMessage = "I know I messed up and hurt you, and seeing you upset breaks my heart. You are the most special person in my life, and I never want to enter a brand new year without your smile by my side. I promise to listen better, care deeper, and make every single day of 2027 happier for you. Please forgive me?";
 function makeRunaway(runBtn, safeBtn) {
- function moveSafe() {
- const padding = 20;
- const maxX = window.innerWidth - runBtn.offsetWidth - padding;
- const maxY = window.innerHeight - runBtn.offsetHeight - padding;
- const safeRect = safeBtn.getBoundingClientRect();
- let newX, newY, overlaps, attempts = 0;
- do {
- newX = Math.max(padding, Math.floor(Math.random() * maxX));
- newY = Math.max(padding, Math.floor(Math.random() * maxY));
- overlaps = !(newX + runBtn.offsetWidth < safeRect.left - 20 || newX > safeRect.right + 20 || newY + runBtn.offsetHeight < safeRect.top - 20 || newY > safeRect.bottom + 20);
- attempts++;
- } while (overlaps && attempts < 100);
- runBtn.style.position = 'fixed';
- runBtn.style.left = newX + 'px';
- runBtn.style.top = newY + 'px';
- }
- runBtn.addEventListener('click', (e) => { e.preventDefault(); moveSafe(); });
- runBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveSafe(); });
+function moveSafe() {
+const padding = 20;
+const maxX = window.innerWidth - runBtn.offsetWidth - padding;
+const maxY = window.innerHeight - runBtn.offsetHeight - padding;
+const safeRect = safeBtn.getBoundingClientRect();
+let newX, newY, overlaps, attempts = 0;
+do {
+newX = Math.max(padding, Math.floor(Math.random() * maxX));
+newY = Math.max(padding, Math.floor(Math.random() * maxY));
+overlaps = !(newX + runBtn.offsetWidth < safeRect.left - 20 || newX > safeRect.right + 20 || newY + runBtn.offsetHeight < safeRect.top - 20 || newY > safeRect.bottom + 20);
+attempts++;
+} while (overlaps && attempts < 100);
+runBtn.style.position = 'fixed';
+runBtn.style.left = newX + 'px';
+runBtn.style.top = newY + 'px';
+}
+runBtn.addEventListener('click', (e) => { e.preventDefault(); moveSafe(); });
+runBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveSafe(); });
 }
 const btnForgive1 = document.getElementById('btnForgive1');
 const btnNo1 = document.getElementById('btnNo1');
 makeRunaway(btnNo1, btnForgive1);
 btnForgive1.addEventListener('click', () => {
- document.getElementById('screen1').classList.add('hidden');
- btnNo1.classList.add('hidden');
- document.getElementById('screen2').classList.remove('hidden');
- playWordByWord();
+document.getElementById('screen1').classList.add('hidden');
+btnNo1.classList.add('hidden');
+document.getElementById('screen2').classList.remove('hidden');
+playWordByWord();
 });
 function playWordByWord() {
- const container = document.getElementById('wordContainer');
- const words = myMessage.split(' ');
- let index = 0;
- const interval = setInterval(() => {
- if (index < words.length) {
- const span = document.createElement('span');
- span.textContent = words[index];
- span.className = 'word';
- container.appendChild(span);
- index++;
- } else {
- clearInterval(interval);
- setTimeout(() => {
- document.getElementById('screen2Btns').classList.remove('hidden');
+const container = document.getElementById('wordContainer');
+const words = myMessage.split(' ');
+let index = 0;
+const interval = setInterval(() => {
+if (index < words.length) {
+const span = document.createElement('span');
+span.textContent = words[index];
+span.className = 'word';
+container.appendChild(span);
+container.scrollTop = container.scrollHeight;
+index++;
+} else {
+clearInterval(interval);
+setTimeout(() => {
+document.getElementById('screen2Btns').classList.remove('hidden');
 makeRunaway(document.getElementById('btnNo2'), document.getElementById('btnComeBack'));
 }, 400);
 }
@@ -210,6 +249,3 @@ requestAnimationFrame(draw);
 }
 draw();
 }
-</script>
-</body>
-</html>
